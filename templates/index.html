@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaIQ - Intelligent Customer Behavior Analytics Platform</title>
+    <meta name="description" content="AI-driven customer analytics: RFM segmentation, churn prediction, CLV forecasting, and personalized campaign automation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+
+        <!-- ── Sidebar ─────────────────────────────────── -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i data-lucide="brain-circuit"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">NexaIQ</span>
+                    <span class="brand-tagline">Customer Intelligence</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section-label">Navigation</div>
+            <nav class="sidebar-nav">
+                <button class="nav-link active" data-tab="dashboard" id="btn-tab-dashboard">
+                    <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span>
+                    <span class="nav-label">Dashboard</span>
+                    <span class="nav-indicator"></span>
+                </button>
+                <button class="nav-link" data-tab="segmentation" id="btn-tab-segmentation">
+                    <span class="nav-icon"><i data-lucide="users-2"></i></span>
+                    <span class="nav-label">RFM Segmentation</span>
+                    <span class="nav-indicator"></span>
+                </button>
+                <button class="nav-link" data-tab="predictor" id="btn-tab-predictor">
+                    <span class="nav-icon"><i data-lucide="activity"></i></span>
+                    <span class="nav-label">AI Predictor</span>
+                    <span class="nav-indicator"></span>
+                </button>
+                <button class="nav-link" data-tab="campaigns" id="btn-tab-campaigns">
+                    <span class="nav-icon"><i data-lucide="send"></i></span>
+                    <span class="nav-label">Campaigns</span>
+                    <span class="nav-indicator"></span>
+                </button>
+                <button class="nav-link" data-tab="dataset" id="btn-tab-dataset">
+                    <span class="nav-icon"><i data-lucide="database"></i></span>
+                    <span class="nav-label">Dataset Manager</span>
+                    <span class="nav-indicator"></span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="model-pill">
+                    <span class="pulse-dot"></span>
+                    <div>
+                        <p class="pill-title">Models Active</p>
+                        <p class="pill-sub" id="model-accuracy-indicator">Accuracy: --</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ── Main Area ───────────────────────────────── -->
+        <div class="main-wrapper">
+
+            <!-- Top Header Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="page-breadcrumb">
+                        <i data-lucide="home" class="breadcrumb-icon"></i>
+                        <span id="page-title">Dashboard</span>
+                    </div>
+                    <p class="page-subtitle" id="page-subtitle">Real-time customer behavior insights & business metrics</p>
+                </div>
+                <div class="topbar-right">
+                    <button class="icon-btn" id="btn-reload-data" title="Reset Data">
+                        <i data-lucide="refresh-cw"></i>
+                    </button>
+                    <button class="btn-upload" id="btn-trigger-upload">
+                        <i data-lucide="upload-cloud"></i>
+                        <span>Upload Dataset</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ── DASHBOARD TAB ─────────────────────── -->
+            <section class="tab-content active" id="tab-dashboard">
+
+                <!-- KPI Row -->
+                <div class="kpi-row">
+                    <div class="kpi-card" id="kpi-card-customers">
+                        <div class="kpi-top">
+                            <div class="kpi-icon-box blue"><i data-lucide="users"></i></div>
+                            <span class="kpi-delta positive"><i data-lucide="trending-up"></i>+8.4%</span>
+                        </div>
+                        <div class="kpi-number" id="kpi-customers">0</div>
+                        <div class="kpi-label">Total Active Customers</div>
+                        <div class="kpi-bar"><div class="kpi-bar-fill" style="width:72%"></div></div>
+                    </div>
+                    <div class="kpi-card" id="kpi-card-revenue">
+                        <div class="kpi-top">
+                            <div class="kpi-icon-box violet"><i data-lucide="dollar-sign"></i></div>
+                            <span class="kpi-delta positive"><i data-lucide="trending-up"></i>+12.3%</span>
+                        </div>
+                        <div class="kpi-number" id="kpi-revenue">$0.00</div>
+                        <div class="kpi-label">Customer Lifetime Revenue</div>
+                        <div class="kpi-bar"><div class="kpi-bar-fill" style="width:85%"></div></div>
+                    </div>
+                    <div class="kpi-card" id="kpi-card-aov">
+                        <div class="kpi-top">
+                            <div class="kpi-icon-box emerald"><i data-lucide="shopping-bag"></i></div>
+                            <span class="kpi-delta positive"><i data-lucide="trending-up"></i>+2.1%</span>
+                        </div>
+                        <div class="kpi-number" id="kpi-aov">$0.00</div>
+                        <div class="kpi-label">Average Order Value</div>
+                        <div class="kpi-bar"><div class="kpi-bar-fill" style="width:55%"></div></div>
+                    </div>
+                    <div class="kpi-card" id="kpi-card-churn">
+                        <div class="kpi-top">
+                            <div class="kpi-icon-box rose"><i data-lucide="user-x"></i></div>
+                            <span class="kpi-delta negative"><i data-lucide="trending-down"></i>-1.8%</span>
+                        </div>
+                        <div class="kpi-number" id="kpi-churn">0.0%</div>
+                        <div class="kpi-label">Avg Customer Churn Rate</div>
+                        <div class="kpi-bar"><div class="kpi-bar-fill rose-fill" style="width:38%"></div></div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-main-grid">
+                    <div class="card chart-wide">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Revenue & Growth Projection</h3>
+                                <p class="card-subtitle">Monthly revenue pattern (AI simulated)</p>
+                            </div>
+                            <span class="chip">12 Months</span>
+                        </div>
+                        <div class="chart-area">
+                            <canvas id="chart-revenue-history"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Regional Distribution</h3>
+                        </div>
+                        <div class="chart-area">
+                            <canvas id="chart-regional-dist"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-secondary-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Age Demographics</h3>
+                        </div>
+                        <div class="chart-area">
+                            <canvas id="chart-age-dist"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Gender Breakdown</h3>
+                        </div>
+                        <div class="chart-area">
+                            <canvas id="chart-gender-dist"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── SEGMENTATION TAB ─────────────────── -->
+            <section class="tab-content" id="tab-segmentation">
+                <div class="info-banner">
+                    <div class="info-banner-icon"><i data-lucide="sparkles"></i></div>
+                    <div>
+                        <h3>RFM & K-Means Customer Clustering</h3>
+                        <p>Customers segmented by <strong>Recency</strong>, <strong>Frequency</strong>, and <strong>Monetary Value</strong> using unsupervised K-Means with 4 clusters.</p>
+                    </div>
+                </div>
+
+                <div class="charts-main-grid">
+                    <div class="card chart-wide">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">RFM Cluster Bubble Map</h3>
+                                <p class="card-subtitle">Bubble size = Monetary Spend</p>
+                            </div>
+                            <span class="chip">Sampled 300</span>
+                        </div>
+                        <div class="chart-area large">
+                            <canvas id="chart-rfm-scatter"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Segment Composition</h3>
+                        </div>
+                        <div class="chart-area">
+                            <canvas id="chart-segment-distribution"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="segment-cards-grid" id="segment-summary-container"></div>
+
+                <div class="card table-card">
+                    <div class="card-header border-bottom">
+                        <h3 class="card-title">Customer Directory</h3>
+                        <div class="table-filters">
+                            <select id="select-filter-segment" class="filter-sel">
+                                <option value="All">All Segments</option>
+                                <option value="Champions">Champions</option>
+                                <option value="Loyal Customers">Loyal Customers</option>
+                                <option value="New / Promising">New / Promising</option>
+                                <option value="At Risk">At Risk</option>
+                            </select>
+                            <input type="text" id="input-search-customers" class="search-box" placeholder="Search Customer ID...">
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="data-table" id="table-customers">
+                            <thead>
+                                <tr>
+                                    <th>Customer ID</th><th>Age</th><th>Gender</th><th>Location</th>
+                                    <th>Recency</th><th>Frequency</th><th>Monetary</th>
+                                    <th>Tickets</th><th>Segment</th><th>Churn</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-customers-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-foot">
+                        <span id="table-stats-count" class="table-count">Showing 0 entries</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── AI PREDICTOR TAB ─────────────────── -->
+            <section class="tab-content" id="tab-predictor">
+                <div class="predictor-grid">
+                    <div class="card">
+                        <div class="card-header border-bottom">
+                            <h3 class="card-title">Customer Profile Simulator</h3>
+                            <button class="ghost-btn" id="btn-load-random-simulator">
+                                <i data-lucide="shuffle"></i> Random Profile
+                            </button>
+                        </div>
+                        <form id="form-predictor" class="sim-form">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="sim-age">Customer Age</label>
+                                    <input type="number" id="sim-age" min="18" max="100" value="34" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="sim-recency">Recency (Days since last buy)</label>
+                                    <input type="number" id="sim-recency" min="1" max="365" value="45" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="sim-frequency">Frequency (Total purchases)</label>
+                                    <input type="number" id="sim-frequency" min="1" max="100" value="12" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="sim-monetary">Monetary (Total spent $)</label>
+                                    <input type="number" id="sim-monetary" min="5" max="10000" value="750.00" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="sim-browsetime">Monthly Browse Time (mins)</label>
+                                    <input type="number" id="sim-browsetime" min="1" max="1000" value="180" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="sim-tickets">Support Tickets Raised</label>
+                                    <input type="number" id="sim-tickets" min="0" max="20" value="1" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="run-btn" id="btn-run-simulation">
+                                <i data-lucide="zap"></i>
+                                <span>Run AI Prediction</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header border-bottom">
+                            <h3 class="card-title">Prediction Outputs</h3>
+                        </div>
+                        <div class="results-pane">
+                            <div class="churn-gauge-box">
+                                <div class="gauge-label-row">
+                                    <span class="gauge-title">Churn Probability</span>
+                                    <span class="badge-pill" id="prediction-churn-badge">Healthy</span>
+                                </div>
+                                <div class="gauge-track">
+                                    <div class="gauge-fill" id="prediction-churn-gauge" style="width:0%"></div>
+                                </div>
+                                <span class="gauge-pct" id="prediction-churn-value">0%</span>
+                            </div>
+
+                            <div class="metrics-duo">
+                                <div class="metric-box">
+                                    <span class="metric-label">Predicted CLV</span>
+                                    <span class="metric-val" id="prediction-clv">$0.00</span>
+                                    <span class="metric-hint">Lifetime monetary value</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="metric-label">Assigned Segment</span>
+                                    <span class="metric-val accent" id="prediction-segment">--</span>
+                                    <span class="metric-hint">RFM-based cluster</span>
+                                </div>
+                            </div>
+
+                            <div class="prescribed-box">
+                                <h4 class="prescribed-title">Prescribed Marketing Action</h4>
+                                <div id="predicted-action-card" class="action-preview">
+                                    <p class="empty-hint">Submit the form to generate personalized recommendations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="predictor-bottom-grid">
+                    <div class="card chart-wide">
+                        <div class="card-header border-bottom">
+                            <h3 class="card-title">Feature Importance (Random Forest)</h3>
+                            <span class="chip">Churn Model</span>
+                        </div>
+                        <div class="chart-area">
+                            <canvas id="chart-feature-importance"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header border-bottom">
+                            <h3 class="card-title">Model Health Metrics</h3>
+                        </div>
+                        <div class="model-health-list">
+                            <div class="model-item">
+                                <div class="model-item-top">
+                                    <span class="model-name">Churn Classifier (Random Forest)</span>
+                                    <span class="model-score" id="accuracy-stat">Accuracy: --</span>
+                                </div>
+                                <p class="model-desc">Predicts binary churn state from Recency, Frequency, Spend, Browse Time & Support Tickets.</p>
+                            </div>
+                            <div class="model-item">
+                                <div class="model-item-top">
+                                    <span class="model-name">CLV Regressor (Linear Regression)</span>
+                                    <span class="model-score" id="r2-stat">R² Score: --</span>
+                                </div>
+                                <p class="model-desc">Calculates expected monetary yield from customer behavioral profiles.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── CAMPAIGNS TAB ────────────────────── -->
+            <section class="tab-content" id="tab-campaigns">
+                <div class="campaign-selectors">
+                    <div class="selector-group">
+                        <label for="select-campaign-segment">Target Segment</label>
+                        <select id="select-campaign-segment" class="styled-select">
+                            <option value="Champions">Champions (VIP Customers)</option>
+                            <option value="Loyal Customers">Loyal Customers</option>
+                            <option value="New / Promising">New / Promising</option>
+                            <option value="At Risk">At Risk (Dormant)</option>
+                        </select>
+                    </div>
+                    <div class="selector-group">
+                        <label for="select-campaign-churn">Churn Risk Profile</label>
+                        <select id="select-campaign-churn" class="styled-select">
+                            <option value="0.1">Low Risk (Healthy)</option>
+                            <option value="0.5">Medium Risk (Disengaged)</option>
+                            <option value="0.8">High Risk (Critical)</option>
+                        </select>
+                    </div>
+                    <button class="run-btn compact" id="btn-run-campaign">
+                        <i data-lucide="send"></i> Dispatch Campaign
+                    </button>
+                </div>
+
+                <div class="campaign-content-grid">
+                    <div class="card">
+                        <div class="card-header border-bottom">
+                            <h3 class="card-title">Prescribed Loyalty Action</h3>
+                        </div>
+                        <div id="campaign-recs-content" class="recs-body"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header border-bottom">
+                            <h3 class="card-title">Email Copy Preview</h3>
+                            <span class="chip green">Auto-Generated</span>
+                        </div>
+                        <div class="email-mock">
+                            <div class="email-meta">
+                                <div class="email-meta-row"><span class="em-label">To:</span><span class="em-val" id="email-preview-to">cohort@customer-list.com</span></div>
+                                <div class="email-meta-row"><span class="em-label">Subject:</span><span class="em-val accent" id="email-preview-subject">Subject line</span></div>
+                            </div>
+                            <pre class="email-body-pre" id="email-preview-body">Loading email template...</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card campaign-sim-card">
+                    <div class="card-header border-bottom">
+                        <h3 class="card-title">Campaign Simulation Results</h3>
+                    </div>
+                    <div id="campaign-results-wrapper" class="campaign-results-area">
+                        <div class="empty-campaign">
+                            <i data-lucide="mail-search"></i>
+                            <p>Click "Dispatch Campaign" to simulate delivery, open rates, and conversion metrics.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── DATASET TAB ──────────────────────── -->
+            <section class="tab-content" id="tab-dataset">
+                <div class="dataset-grid">
+                    <div class="card">
+                        <div class="card-header border-bottom">
+                            <h3 class="card-title">Upload Customer CSV</h3>
+                        </div>
+                        <div class="drop-zone" id="drop-zone">
+                            <i data-lucide="cloud-upload" class="drop-icon"></i>
+                            <p class="drop-text">Drag & drop your CSV or <span>browse files</span></p>
+                            <input type="file" id="file-uploader" accept=".csv" class="file-hidden">
+                        </div>
+                        <div class="schema-guide">
+                            <h4>Required CSV Columns</h4>
+                            <ul class="schema-cols">
+                                <li><code>CustomerID</code> – Unique identifier (optional)</li>
+                                <li><code>Age</code> – Customer age</li>
+                                <li><code>Gender</code> – Male / Female / Non-binary</li>
+                                <li><code>Location</code> – Region (North/South/East/West)</li>
+                                <li><code>Recency</code> – Days since last purchase</li>
+                                <li><code>Frequency</code> – Number of purchases</li>
+                                <li><code>Monetary</code> – Total spend ($)</li>
+                                <li><code>BrowseTime</code> – Monthly minutes on site</li>
+                                <li><code>SupportTickets</code> – Helpdesk tickets</li>
+                                <li><code>Churn</code> – Binary (0 or 1)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header border-bottom">
+                            <h3 class="card-title">Active Dataset Info</h3>
+                        </div>
+                        <div class="dataset-info">
+                            <div class="info-row"><span class="ir-label">Dataset Name</span><span class="ir-val" id="dataset-name">Default Synthetic</span></div>
+                            <div class="info-row"><span class="ir-label">Total Rows</span><span class="ir-val" id="dataset-rows">1,000</span></div>
+                            <div class="info-row"><span class="ir-label">Variables</span><span class="ir-val">10 Columns</span></div>
+                            <button class="ghost-btn full-w" id="btn-restore-synthetic">
+                                <i data-lucide="undo-2"></i> Restore Synthetic Default
+                            </button>
+                            <div class="stats-trio">
+                                <div class="stat-cell">
+                                    <span class="sc-num" id="stat-mean-age">--</span>
+                                    <span class="sc-lbl">Avg Age</span>
+                                </div>
+                                <div class="stat-cell">
+                                    <span class="sc-num" id="stat-mean-frequency">--</span>
+                                    <span class="sc-lbl">Avg Purchases</span>
+                                </div>
+                                <div class="stat-cell">
+                                    <span class="sc-num" id="stat-mean-spend">--</span>
+                                    <span class="sc-lbl">Avg Spend</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div><!-- /main-wrapper -->
+    </div><!-- /app-shell -->
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <i data-lucide="info" id="toast-icon"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
