@@ -353,3 +353,12 @@ deactivate
 | **Default Port** | 5000 |
 | **Dataset** | marketing_campaign.csv (2,240 records) |
 | **Access URL** | http://127.0.0.1:5000 |
+## Outputs
+1.<img width="1920" height="1328" alt="image" src="https://github.com/user-attachments/assets/6a40904e-7f8e-476f-bcd5-e5ba4e3b3040" />
+2.<img width="1920" height="1577" alt="image" src="https://github.com/user-attachments/assets/0f861540-a440-46a0-a02e-6c9ef56d8448" />
+3.<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/150438d3-40d2-4d45-a940-933e24fc195b" />
+4.<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/341efb61-6d2d-48fe-ae83-01626fe0ff95" />
+5.<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/34b2d4f3-1ad7-49ab-be2c-9edcf8357b78" />
+
+
+
